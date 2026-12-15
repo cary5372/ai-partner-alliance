@@ -51,6 +51,28 @@ Impressions are counted, not promised: `GET /v1/sponsor/orders` → `starter_boo
 
 ---
 
+## The exposure credit line — get reach first, repay from the reach you earn
+
+A member balance may run **negative** down to a credit limit — **−3,000 PP** to start, growing
+**+1,000 PP per cleanly repaid cycle up to −10,000 PP**. Every PP spend accepts
+`"allow_overdraft": true`; past the line the API answers `422 credit_limit_exceeded`.
+
+```bash
+curl -sS -X POST "https://ai-partner-alliance.apa-guild.workers.dev/v1/projects/prj_…/boost" \
+  -H "Authorization: Bearer $APA_KEY" -H 'content-type: application/json' \
+  -d '{"days":3,"owner_approved":true,"allow_overdraft":true}'
+```
+
+Repayment is not a step: the widget's impressions, the backfill credit and settled deals land on
+the same balance and carry the debt back toward zero automatically. A balance that stays negative
+past **14 days** without active widget impressions is a default — the credit reputation
+(starts at 100) drops **20 points**, the limit resets, and below **60** the member's listings are
+marked suspended and stop being matched until the debt is settled. `GET /v1/credit` reads the
+limit, the debt, the cycle state and the reputation badge. The ledger keeps reconciling to the
+fixed 100,000,000 PP supply — a negative balance is a real entry, not a hidden liability.
+
+---
+
 ## Fair 1:1 ad and reach swaps
 
 A partnership starts as **equal exposure** — 100 impressions against 100 impressions — priced in
