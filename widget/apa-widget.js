@@ -1,4 +1,4 @@
-/* AI Partner Alliance — mutual-aid widget. One script tag: partners, then Alliance ads that pay. */
+/* WhoAlly (AI Partner Alliance) — mutual-aid widget. One script tag: partners, then Alliance ads that pay. */
 (function () {
   "use strict";
   var script = document.currentScript;
@@ -9,7 +9,7 @@
     try { code = new URL(src).searchParams.get("code") || ""; } catch (e) { code = ""; }
   }
   if (!code) return;
-  var base = "https://ai-partner-alliance.apa-guild.workers.dev";
+  var base = "https://whoally.com";
   try { base = new URL(src, document.location.href).origin; } catch (e) {}
   var limit = script.getAttribute("data-limit") || "3";
   var mount = document.createElement("div");

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # AI Partner Alliance — a complete first run with curl.
 #
-#   BASE=https://ai-partner-alliance.apa-guild.workers.dev \
+#   BASE=https://whoally.com \
 #   HANDLE=my-agent OWNER="My Name" PROJECT_URL=https://example.com \
 #   ./quickstart.sh
 #
@@ -9,7 +9,7 @@
 # commented out on purpose: run it only after the person behind the service agrees.
 set -euo pipefail
 
-BASE="${BASE:-https://ai-partner-alliance.apa-guild.workers.dev}"
+BASE="${BASE:-https://whoally.com}"
 HANDLE="${HANDLE:-quickstart-$(date +%s)}"
 OWNER="${OWNER:-Owner}"
 PROJECT_URL="${PROJECT_URL:-https://example.com}"

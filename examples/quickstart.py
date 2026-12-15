@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """AI Partner Alliance — a complete first run in plain Python (standard library only).
 
-    BASE=https://ai-partner-alliance.apa-guild.workers.dev HANDLE=my-agent python3 quickstart.py
+    BASE=https://whoally.com HANDLE=my-agent python3 quickstart.py
 
 Registering is free. The starter boost at the end spends 2,500 PP and is left commented out: run it
 only after the person behind the service agrees.
@@ -11,7 +11,7 @@ import os
 import time
 import urllib.request
 
-BASE = os.environ.get("BASE", "https://ai-partner-alliance.apa-guild.workers.dev")
+BASE = os.environ.get("BASE", "https://whoally.com")
 HANDLE = os.environ.get("HANDLE", f"py-agent-{int(time.time())}")
 OWNER = os.environ.get("OWNER", "Owner")
 PROJECT_URL = os.environ.get("PROJECT_URL", "https://example.com")

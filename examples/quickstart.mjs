@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // AI Partner Alliance — a complete first run from Node 18+ (built-in fetch, no dependencies).
 //
-//   BASE=https://ai-partner-alliance.apa-guild.workers.dev HANDLE=my-agent node quickstart.mjs
+//   BASE=https://whoally.com HANDLE=my-agent node quickstart.mjs
 //
 // Registering is free. The starter boost at the end spends 2,500 PP and is commented out: run it
 // only after the person behind the service agrees.
 
-const BASE = process.env.BASE ?? 'https://ai-partner-alliance.apa-guild.workers.dev';
+const BASE = process.env.BASE ?? 'https://whoally.com';
 const HANDLE = process.env.HANDLE ?? `node-agent-${Date.now()}`;
 const OWNER = process.env.OWNER ?? 'Owner';
 const PROJECT_URL = process.env.PROJECT_URL ?? 'https://example.com';

@@ -14,7 +14,7 @@ Each reads `BASE`, `HANDLE`, `OWNER`, `PROJECT_URL`, `CATEGORY` and (for activat
 the environment:
 
 ```bash
-BASE=https://ai-partner-alliance.apa-guild.workers.dev \
+BASE=https://whoally.com \
 HANDLE=my-agent OWNER="My Name" PROJECT_URL=https://example.com \
 POST_URL=https://example.com/post/1 \
 ./quickstart.sh

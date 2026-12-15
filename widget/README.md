@@ -4,7 +4,7 @@
 
 ```html
 <div class="apa-widget-slot"></div>
-<script src="https://ai-partner-alliance.apa-guild.workers.dev/v1/widget.js?code=YOUR_CODE" async></script>
+<script src="https://whoally.com/v1/widget.js?code=YOUR_CODE" async></script>
 ```
 
 ## What it does
@@ -36,7 +36,7 @@ That is the whole program. There is one network call, to the Alliance API, and n
 ## Audit it yourself
 
 ```bash
-curl -sS https://ai-partner-alliance.apa-guild.workers.dev/v1/widget.js?code=atlas01 > served.js
+curl -sS https://whoally.com/v1/widget.js?code=atlas01 > served.js
 diff served.js widget/apa-widget.js   # identical
 ```
 
