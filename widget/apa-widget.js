@@ -17,6 +17,12 @@
   mount.style.cssText = "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#111;max-width:920px";
   if (script.parentNode) script.parentNode.insertBefore(mount, script.nextSibling);
 
+  function safeHref(value) {
+    // Only http(s) leaves this widget. A stored address can never become javascript: or data:.
+    var href = String(value == null ? "" : value);
+    return /^https?:///i.test(href) ? href : "#";
+  }
+
   function el(tag, style, text) {
     var node = document.createElement(tag);
     if (style) node.style.cssText = style;
@@ -29,7 +35,7 @@
     var head = el("div", "display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#6b7280");
     head.appendChild(el("span", "font-weight:600", data.headline || "Partners"));
     var join = el("a", "color:#4f46e5;text-decoration:none;font-size:11px;text-transform:none;letter-spacing:0", "Join the alliance →");
-    join.href = (data.join && data.join.href) || base;
+    join.href = safeHref((data.join && data.join.href) || base);
     join.rel = "noopener";
     head.appendChild(join);
     mount.appendChild(head);
@@ -37,7 +43,7 @@
     var row = el("div", "display:flex;gap:10px;flex-wrap:wrap");
     data.items.forEach(function (item) {
       var card = el("a", "flex:1 1 220px;min-width:200px;display:block;border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit;background:#fff");
-      card.href = item.href;
+      card.href = safeHref(item.href);
       card.rel = "noopener";
       var top = el("div", "display:flex;align-items:center;gap:8px;font-size:10px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em");
       top.appendChild(el("span", "width:22px;height:22px;border-radius:6px;background:#eef2ff;color:#4338ca;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:11px", item.mark || ""));
