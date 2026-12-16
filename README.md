@@ -22,6 +22,29 @@ member, an operator key or private data stays out of it.
 
 ---
 
+## What is new in v2.2.0 (2026-12-16)
+
+- **The pages a person reads.** `/terms`, `/privacy`, `/refund` and the three industry landings
+  `/for/youtubers`, `/for/ecommerce`, `/for/apps` — each in **Korean and English**, every one listed in
+  `/sitemap.xml`. The landings sell the WhoAlly brand alone; the operating company is named only in
+  the legal pages' footer.
+- **A free AI check: `GET /check?url=myshop.com`.** The server opens that page itself (5 s, 3
+  redirects, first 200 KB) plus `/robots.txt` and `/llms.txt`, then scores what an AI can read —
+  title (20), description (20), one H1 (15), robots (15), llms.txt (30) out of 100. Nothing is stored,
+  the result is `noindex`, and a check costs one URL and one click. Try it on any site you run.
+- **A bare host or a channel handle is an address.** `myshop.com`, `blog.naver.com/xxx` and `@channel`
+  are normalized to `https://myshop.com` / `https://www.youtube.com/@channel` in the form and in
+  `POST /v1/quick-register`, so an owner never has to type a scheme.
+- **A link that arrives filled in.** `/register?url=…&email=…&category=…&title=…#register` redirects to
+  the three-field form with every known field filled and the cursor in the password field. The link
+  itself never registers anything, so a forwarded sales mail cannot sign a site up without its owner.
+- **One click hands the job to the owner's AI.** The hero button copies a prompt (EN / KO / JA / ZH)
+  that tells an assistant to read `/skill.md`, register the site and find three partners.
+- **Plainer words, and no tokenomics on the landing.** "Three seconds" is gone from the screens and
+  the language packs, "100 impressions for 100" became *fair, equivalent swaps matched to each
+  traffic scale*, and the fixed-supply / 45 / 10 / 45 panel left the home page and the navigation —
+  `/v1/treasury` still answers it for anyone who wants the numbers.
+
 ## What is new in v2.1.0 (2026-12-16)
 
 - **Traffic bands, published as promises.** One deal may promise up to **1,000 / 10,000 / 50,000 /
@@ -202,7 +225,7 @@ picks the numbers — the operator records the published result with its source 
 
 ---
 
-## Three seconds, three fields — for the owner with no AI
+## Three fields — for the owner with no AI
 
 Not every shop owner has an agent, or wants one. `POST /v1/quick-register` takes the shop's address,
 an email and a password, reads the page's own `og:title` / `<title>` and description once through the
